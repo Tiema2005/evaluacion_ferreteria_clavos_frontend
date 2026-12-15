@@ -171,7 +171,7 @@ function PanelAdministracion() {
                                 Categorías registradas:{" "}
                                 <strong>{categorias.length}</strong>.
                                 Las categorías provienen de PostgreSQL;
-                                su administración requiere endpoints adicionales.
+                                ahora puedes crearlas, editarlas y eliminarlas desde PostgreSQL.
                             </p>
 
                             <div className="mt-auto">
