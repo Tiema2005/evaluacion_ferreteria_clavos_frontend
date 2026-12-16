@@ -157,7 +157,7 @@ function ReportesAdmin() {
                 </Form>
                 <p className="text-secondary small mt-3 mb-0">Rol de tu cuenta: {usuario?.rol || "No disponible"}. El perfil no permite cambiar roles.</p>
             </div></div>
-            <p className="text-secondary small mt-4">El monto solicitado no equivale a ingresos cobrados.</p>
+            <p className="text-secondary small mt-4">El monto solicitado no equivale a ingresos cobrados. El indicador de stock crítico se calcula con los productos cargados en el catálogo.</p>
         </Container>
     );
 }

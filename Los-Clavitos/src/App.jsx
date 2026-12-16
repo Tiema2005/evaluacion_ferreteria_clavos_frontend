@@ -29,6 +29,7 @@ import CategoriasAdmin from "./pages/admin/CategoriasAdmin";
 import UsuariosAdmin from "./pages/admin/UsuariosAdmin";
 import HistorialPedidos from "./pages/pedidos/HistorialPedidos";
 import ReportesAdmin from "./pages/admin/ReportesAdmin";
+import PerfilUsuario from "./pages/PerfilUsuario";
 import MiCuentaCorriente from "./pages/cuenta/MiCuentaCorriente";
 import CuentasCorrientesAdmin from "./pages/admin/CuentasCorrientesAdmin";
 
@@ -63,6 +64,7 @@ function App() {
                     <Route path="/login" element={<EntradaPublica><Login /></EntradaPublica>} />
                     <Route path="/registro" element={<EntradaPublica><Registro /></EntradaPublica>} />
                     <Route element={<RutaProtegida />}><Route path="/historial" element={<HistorialPedidos />} /></Route>
+                    <Route element={<RutaProtegida />}><Route path="/mi-perfil" element={<PerfilUsuario />} /></Route>
 
                     <Route path="/nosotros" element={<Nosotros />} />
                     <Route path="/ofertas" element={<Ofertas />} />

@@ -10,7 +10,7 @@ function NavbarPrincipal({ nombre, enlaces }) {
         ["Inicio", "Catálogo", "Categorías", "Ofertas", "Carrito", "Administración"].includes(enlace.texto) && (enlace.texto !== "Administración" || usuario?.rol === "ADMINISTRADOR")
     );
     const accesosInformacion = enlaces.filter((enlace) =>
-        ["Nosotros", "Blog", "Contacto", "Mis compras", "Registrarse", "Iniciar Sesión"].includes(enlace.texto)
+        ["Nosotros", "Blog", "Contacto", "Mis compras", "Mi perfil", "Registrarse", "Iniciar Sesión"].includes(enlace.texto)
     );
 
     function salir() {

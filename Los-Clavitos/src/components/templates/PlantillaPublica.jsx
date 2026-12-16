@@ -12,7 +12,10 @@ function PlantillaPublica() {
         { texto: "Categorías", ruta: "/categorias" },
         { texto: "Ofertas", ruta: "/ofertas" },
         { texto: "Carrito", ruta: "/carrito" },
-        ...(autenticado ? [{ texto: "Mis compras", ruta: "/historial" }] : []),
+        ...(autenticado ? [
+          { texto: "Mis compras", ruta: "/historial" },
+          { texto: "Mi perfil", ruta: "/mi-perfil" }
+        ] : []),
         ...(esAdmin ? [{ texto: "Administración", ruta: "/admin" }] : []),
         ...(usuario?.rol === "CONTRATISTA" ? [{ texto: "Mi cuenta corriente", ruta: "/mi-cuenta" }] : []),
         { texto: "Nosotros", ruta: "/nosotros" },
