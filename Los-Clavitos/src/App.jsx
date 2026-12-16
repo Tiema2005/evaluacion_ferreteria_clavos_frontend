@@ -14,6 +14,7 @@ import ResultadoPedido from "./pages/pedidos/ResultadoPedido";
 
 import Login from "./pages/auth/Login";
 import Registro from "./pages/auth/Registro";
+import MiPerfil from "./pages/auth/MiPerfil";
 
 import Nosotros from "./pages/Nosotros";
 import Ofertas from "./pages/catalogo/Ofertas";
@@ -64,6 +65,9 @@ function App() {
                         <Route path="/registro" element={<EntradaPublica><Registro /></EntradaPublica>} />
                         <Route element={<RutaProtegida />}>
                             <Route path="/historial" element={<HistorialPedidos />} />
+                        </Route>
+                        <Route element={<RutaProtegida />}>
+                            <Route path="/mi-perfil" element={<MiPerfil />} />
                         </Route>
 
                         <Route path="/nosotros" element={<Nosotros />} />

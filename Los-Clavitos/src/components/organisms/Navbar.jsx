@@ -39,6 +39,11 @@ function NavbarPrincipal({ nombre, enlaces }) {
                             {accesosPrincipales.map((enlace) => (
                                 <Nav.Link key={enlace.texto} as={Link} to={enlace.ruta}>{enlace.texto}</Nav.Link>
                             ))}
+                            {autenticado && (
+                                <Nav.Link as={Link} to="/mi-perfil">
+                                    Mi perfil
+                                </Nav.Link>
+                            )}
                             {autenticado && usuario?.rol === "VENDEDOR" && <Nav.Link as={Link} to="/inventario">Inventario</Nav.Link>}
                             {autenticado && ["VENDEDOR", "ADMINISTRADOR"].includes(usuario?.rol) && <Nav.Link as={Link} to="/pedidos">Gestionar pedidos</Nav.Link>}
                             {accesosInformacion.length > 0 && (
