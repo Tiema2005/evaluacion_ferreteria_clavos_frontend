@@ -8,39 +8,47 @@ import { useProductos } from "../../context/ProductosContext";
 import { listarPedidosApi, errorPedido } from "../../services/pedidoApi";
 import { api } from "../../services/api";
 import { useTituloPagina } from "../../hooks/useTituloPagina";
-import { validarCorreo } from "../../utils/validaciones";
+import { useAuth } from "../../context/AuthContext";
+import { actualizarMiPerfilApi, mensajeErrorPerfil } from "../../services/perfilApi";
 
-function cargarPerfil() {
-    try {
-        const datos = JSON.parse(localStorage.getItem("perfilAdministracion") || "null");
-        if (datos && typeof datos.nombre === "string" && typeof datos.correo === "string") {
-            return datos;
-        }
-    } catch {
-        // Datos anteriores inválidos: mostrar formulario vacío.
-    }
-    return { nombre: "", correo: "" };
+function crearFormulario(usuario) {
+    return {
+        nombre: usuario?.nombre || "",
+        apellido: usuario?.apellido || "",
+        correo: usuario?.correo || "",
+    };
 }
 
 function ReportesAdmin() {
     const navigate = useNavigate();
     const { productos } = useProductos();
-    const [perfil, setPerfil] = useState(cargarPerfil);
+    const { usuario, revalidarSesion } = useAuth();
+    const [perfil, setPerfil] = useState(() => crearFormulario(usuario));
+    const [guardandoPerfil, setGuardandoPerfil] = useState(false);
     const [mensajePerfil, setMensajePerfil] = useState("");
     const [errorPerfil, setErrorPerfil] = useState("");
 
-    function guardarPerfil(evento) {
+    // Refresca el formulario cuando cambia la cuenta autenticada o sus datos en PostgreSQL.
+    useEffect(() => {
+        setPerfil(crearFormulario(usuario));
+    }, [usuario?.id, usuario?.nombre, usuario?.apellido, usuario?.correo]);
+
+    async function guardarPerfil(evento) {
         evento.preventDefault();
-        if (!perfil.nombre.trim() || validarCorreo(perfil.correo)) {
-            setErrorPerfil("Ingrese un nombre y correo electrónico válidos.");
-            setMensajePerfil("");
-            return;
-        }
-        const datos = { nombre: perfil.nombre.trim(), correo: perfil.correo.trim() };
-        localStorage.setItem("perfilAdministracion", JSON.stringify(datos));
-        setPerfil(datos);
         setErrorPerfil("");
-        setMensajePerfil("Perfil de demostración guardado correctamente.");
+        setMensajePerfil("");
+        setGuardandoPerfil(true);
+        try {
+            await actualizarMiPerfilApi(usuario, perfil);
+            // La sesion se revalida contra /auth/me, por lo que menu y perfil
+            // reflejan los datos persistidos sin almacenar un segundo perfil local.
+            await revalidarSesion();
+            setMensajePerfil("Tu perfil se actualizó correctamente en PostgreSQL.");
+        } catch (error) {
+            setErrorPerfil(mensajeErrorPerfil(error));
+        } finally {
+            setGuardandoPerfil(false);
+        }
     }
     const [pedidos, setPedidos] = useState([]);
     const [totalUsuarios, setTotalUsuarios] = useState(null);
@@ -64,7 +72,7 @@ function ReportesAdmin() {
         <Container className="py-4">
             <EncabezadoPagina
                 titulo="Reportes y perfil"
-                descripcion="Indicadores de pedidos y usuarios consultados en PostgreSQL. El perfil al final es demostrativo."
+                descripcion="Indicadores reales de pedidos y usuarios, con edición de tu perfil autenticado en PostgreSQL."
             />
             <div className="mb-4"><Boton texto="Volver al panel" variante="secondary" onClick={() => navigate("/admin")} /></div>
             {errorCarga && <Alert variant="danger">No se pudieron cargar los indicadores: {errorCarga}</Alert>}
@@ -106,7 +114,7 @@ function ReportesAdmin() {
             )}
             <div className="card mt-4"><div className="card-body">
                 <h2 className="h5 fw-bold mb-3">Perfil administrativo</h2>
-                <p className="text-secondary small">Datos de referencia del administrador del proyecto (sin autenticación real).</p>
+                <p className="text-secondary small">Estos datos corresponden a tu cuenta autenticada y se guardan en PostgreSQL.</p>
                 {errorPerfil && <Alert variant="danger">{errorPerfil}</Alert>}
                 {mensajePerfil && <Alert variant="success">{mensajePerfil}</Alert>}
                 <Form onSubmit={guardarPerfil}>
@@ -116,7 +124,18 @@ function ReportesAdmin() {
                             <Form.Control
                                 id="perfilNombre"
                                 value={perfil.nombre}
+                                maxLength={100}
                                 onChange={(evento) => setPerfil((anterior) => ({ ...anterior, nombre: evento.target.value }))}
+                                required
+                            />
+                        </Col>
+                        <Col xs={12} md={6}>
+                            <Form.Label htmlFor="perfilApellido">Apellido</Form.Label>
+                            <Form.Control
+                                id="perfilApellido"
+                                value={perfil.apellido}
+                                maxLength={100}
+                                onChange={(evento) => setPerfil((anterior) => ({ ...anterior, apellido: evento.target.value }))}
                                 required
                             />
                         </Col>
@@ -125,15 +144,18 @@ function ReportesAdmin() {
                             <Form.Control
                                 id="perfilCorreo"
                                 type="email"
+                                maxLength={150}
                                 value={perfil.correo}
                                 onChange={(evento) => setPerfil((anterior) => ({ ...anterior, correo: evento.target.value }))}
                                 required
                             />
                         </Col>
                     </Row>
-                    <div className="mt-3"><Boton tipo="submit" texto="Guardar perfil" /></div>
+                    <div className="mt-3">
+                        <Boton tipo="submit" texto={guardandoPerfil ? "Guardando..." : "Guardar perfil"} deshabilitado={guardandoPerfil} />
+                    </div>
                 </Form>
-                <p className="text-secondary small mt-3 mb-0">Rol: Administrador (simulación). No se conceden permisos reales.</p>
+                <p className="text-secondary small mt-3 mb-0">Rol de tu cuenta: {usuario?.rol || "No disponible"}. El perfil no permite cambiar roles.</p>
             </div></div>
             <p className="text-secondary small mt-4">El monto solicitado no equivale a ingresos cobrados.</p>
         </Container>
