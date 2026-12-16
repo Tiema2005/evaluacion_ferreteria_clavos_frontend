@@ -42,56 +42,58 @@ function App() {
     return (
         <BrowserRouter>
             <AuthProvider>
-            <Routes>
-                <Route element={<PlantillaPublica />}>
-                    <Route path="/" element={<Inicio />} />
-                    <Route path="/catalogo" element={<Catalogo />} />
-                    <Route path="/categorias" element={<Categorias />} />
-                    <Route
-                        path="/producto/:codigo"
-                        element={<DetalleProducto />}
-                    />
+                <Routes>
+                    <Route element={<PlantillaPublica />}>
+                        <Route path="/" element={<Inicio />} />
+                        <Route path="/catalogo" element={<Catalogo />} />
+                        <Route path="/categorias" element={<Categorias />} />
+                        <Route
+                            path="/producto/:codigo"
+                            element={<DetalleProducto />}
+                        />
 
-                    <Route path="/carrito" element={<Carrito />} />
-                    <Route element={<RutaProtegida rolesPermitidos={["CLIENTE", "CONTRATISTA"]} />}>
-                        <Route path="/confirmar-pedido" element={<ConfirmarPedido />} />
-                    </Route>
-                    <Route element={<RutaProtegida />}>
-                        <Route path="/pedido/:numero" element={<ResultadoPedido />} />
-                    </Route>
+                        <Route path="/carrito" element={<Carrito />} />
+                        <Route element={<RutaProtegida rolesPermitidos={["CLIENTE", "CONTRATISTA"]} />}>
+                            <Route path="/confirmar-pedido" element={<ConfirmarPedido />} />
+                        </Route>
+                        <Route element={<RutaProtegida />}>
+                            <Route path="/pedido/:numero" element={<ResultadoPedido />} />
+                        </Route>
 
-                    <Route path="/login" element={<EntradaPublica><Login /></EntradaPublica>} />
-                    <Route path="/registro" element={<EntradaPublica><Registro /></EntradaPublica>} />
-                    <Route element={<RutaProtegida />}><Route path="/historial" element={<HistorialPedidos />} /></Route>
+                        <Route path="/login" element={<EntradaPublica><Login /></EntradaPublica>} />
+                        <Route path="/registro" element={<EntradaPublica><Registro /></EntradaPublica>} />
+                        <Route element={<RutaProtegida />}>
+                            <Route path="/historial" element={<HistorialPedidos />} />
+                        </Route>
 
-                    <Route path="/nosotros" element={<Nosotros />} />
-                    <Route path="/ofertas" element={<Ofertas />} />
-                    <Route path="/blog" element={<Blog />} />
-                    <Route
-                        path="/blog/:id"
-                        element={<DetalleArticulo />}
-                    />
-                    <Route path="/contacto" element={<Contacto />} />
+                        <Route path="/nosotros" element={<Nosotros />} />
+                        <Route path="/ofertas" element={<Ofertas />} />
+                        <Route path="/blog" element={<Blog />} />
+                        <Route
+                            path="/blog/:id"
+                            element={<DetalleArticulo />}
+                        />
+                        <Route path="/contacto" element={<Contacto />} />
 
-                    <Route element={<RutaProtegida rolesPermitidos={["CONTRATISTA"]} />}>
-                        <Route path="/mi-cuenta" element={<MiCuentaCorriente />} />
+                        <Route element={<RutaProtegida rolesPermitidos={["CONTRATISTA"]} />}>
+                            <Route path="/mi-cuenta" element={<MiCuentaCorriente />} />
+                        </Route>
+                        <Route element={<RutaProtegida rolesPermitidos={["ADMINISTRADOR", "VENDEDOR"]} />}>
+                            <Route path="/inventario" element={<Administracion />} />
+                            <Route path="/pedidos" element={<PedidosAdmin />} />
+                        </Route>
+                        <Route element={<RutaProtegida rolesPermitidos={["ADMINISTRADOR"]} />}>
+                            <Route path="/admin" element={<PanelAdministracion />} />
+                            <Route path="/admin/pedidos" element={<PedidosAdmin />} />
+                            <Route path="/admin/stock-critico" element={<StockCritico />} />
+                            <Route path="/admin/categorias" element={<CategoriasAdmin />} />
+                            <Route path="/admin/usuarios" element={<UsuariosAdmin />} />
+                            <Route path="/admin/reportes" element={<ReportesAdmin />} />
+                            <Route path="/admin/cuentas-corrientes" element={<CuentasCorrientesAdmin />} />
+                            <Route path="/administracion" element={<Administracion />} />
+                        </Route>
                     </Route>
-                    <Route element={<RutaProtegida rolesPermitidos={["ADMINISTRADOR", "VENDEDOR"]} />}>
-                        <Route path="/inventario" element={<Administracion />} />
-                        <Route path="/pedidos" element={<PedidosAdmin />} />
-                    </Route>
-                    <Route element={<RutaProtegida rolesPermitidos={["ADMINISTRADOR"]} />}>
-                        <Route path="/admin" element={<PanelAdministracion />} />
-                        <Route path="/admin/pedidos" element={<PedidosAdmin />} />
-                        <Route path="/admin/stock-critico" element={<StockCritico />} />
-                        <Route path="/admin/categorias" element={<CategoriasAdmin />} />
-                        <Route path="/admin/usuarios" element={<UsuariosAdmin />} />
-                        <Route path="/admin/reportes" element={<ReportesAdmin />} />
-                        <Route path="/admin/cuentas-corrientes" element={<CuentasCorrientesAdmin />} />
-                        <Route path="/administracion" element={<Administracion />} />
-                    </Route>
-                </Route>
-            </Routes>
+                </Routes>
             </AuthProvider>
         </BrowserRouter>
     );
